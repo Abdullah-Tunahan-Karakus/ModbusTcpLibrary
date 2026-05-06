@@ -19,9 +19,9 @@ namespace ModbusTcpKutuphanesi.ModbusMaster
         }
 
         public bool IsConnected => _connectionManager.IsConnected;
-        public void Connect (string ipAddress,int port=502)
+        public async Task ConnectAsync (string ipAddress,int port=502)
         {
-            _connectionManager.Connect(ipAddress, port);
+            await _connectionManager.ConnectAsync(ipAddress, port);
         }
         public void Disconnect()
         {

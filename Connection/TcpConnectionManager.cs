@@ -17,7 +17,8 @@ namespace ModbusTcpKutuphanesi.Connection
         //Dışardan Bağlantı durumunu kontrol etmek ıcın
         public bool IsConnected => _tcpclient != null && _tcpclient.Connected;
 
-        public void Connect(string ipAddress, int port = 502)
+        //Task ve asenkron Bağlanma eklendi
+        public async Task ConnectAsync(string ipAddress, int port = 502)
         {
             
             try
@@ -28,7 +29,7 @@ namespace ModbusTcpKutuphanesi.Connection
                 _tcpclient = new TcpClient();
                 _tcpclient.ReceiveTimeout = 2000;
                 _tcpclient.SendTimeout = 2000;
-                _tcpclient.Connect(ipAddress, port);
+                await _tcpclient.ConnectAsync(ipAddress, port);
                 _networkStream= _tcpclient.GetStream();
                                 
             }
